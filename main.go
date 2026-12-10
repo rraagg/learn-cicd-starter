@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi"
@@ -95,6 +96,6 @@ func main() {
 		ReadHeaderTimeout: time.Duration(10 * time.Second),
 	}
 
-	log.Printf("Serving on port: %s", port)
+	log.Printf("Serving on port: %s", strings.Trim(port, "\n"))
 	log.Fatal(srv.ListenAndServe())
 }
