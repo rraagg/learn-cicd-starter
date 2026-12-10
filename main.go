@@ -7,7 +7,7 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"strings"
+	"strconv"
 	"time"
 
 	"github.com/go-chi/chi"
@@ -96,6 +96,11 @@ func main() {
 		ReadHeaderTimeout: time.Duration(10 * time.Second),
 	}
 
-	log.Printf("Serving on port: %s", strings.Trim(port, "\n"))
+	portClean, err := strconv.Atoi(port)
+	if err != nil {
+		log.Fatal("port conversion failed")
+	}
+
+	log.Printf("Serving on port: %d\n", portClean)
 	log.Fatal(srv.ListenAndServe())
 }
