@@ -37,3 +37,6 @@ jobs:
       - name: 'Use gcloud CLI'
         run: 'gcloud info'
 
+      - name: 'Build the Docker image'
+        run: 'gcloud builds submit --tag us-central1-docker.pkg.dev/notely-517614/notely-ar-repo/notely:latest .'
+
